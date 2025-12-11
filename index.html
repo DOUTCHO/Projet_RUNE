@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RUNE — Plateforme d'applications</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header class="header">
+        <a class="logo" href="index.html">RUNE</a>
+
+        <nav class="main-nav">
+            <a href="index.html" class="nav-link active">Accueil</a>
+            <a href="categories.html" class="nav-link">Catégories</a>
+            <a href="about.html" class="nav-link">À propos</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+
+        <input type="text" id="searchInput" placeholder="Rechercher une application..." aria-label="Recherche">
+        <a href="cart.html" class="cart-link" aria-label="Panier">🛒 <span id="cartCount">0</span></a>
+        <a href="admin/login.html" class="admin-link" aria-label="Espace Admin" title="Espace Admin">⚙️</a>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Découvrez les meilleures applications</h2>
+            <p>Accédez à des milliers d'applications pour améliorer votre productivité et votre divertissement</p>
+            <button class="hero-btn" onclick="document.getElementById('productsContainer').scrollIntoView({behavior: 'smooth'})">Explorer maintenant</button>
+        </div>
+    </section>
+
+    <main>
+        <h1>Nos applications</h1>
+
+        <div class="filters">
+            <select id="sortFilter">
+                <option value="">Trier par...</option>
+                <option value="prix-asc">Prix croissant</option>
+                <option value="prix-desc">Prix décroissant</option>
+                <option value="note">Note la plus élevée</option>
+            </select>
+        </div>
+
+        <div id="productsContainer" class="grid"></div>
+    </main>
+
+    <!-- Section Qualités de l'entreprise -->
+    <section class="qualities">
+        <div class="qualities-inner">
+            <h2 class="qualities-title">Pourquoi choisir RUNE</h2>
+
+            <div class="quality-item">
+                <div class="quality-img">
+                    <img src="assets/securite.png" alt="Sécurité et confidentialité">
+                </div>
+                <div class="quality-text">
+                    <h3>Sécurité & confidentialité</h3>
+                    <p>Nous plaçons la protection de vos données au cœur de nos services : chiffrement, sauvegardes fiables et bonnes pratiques pour garantir la confidentialité.</p>
+                </div>
+            </div>
+
+            <div class="quality-item">
+                <div class="quality-img">
+                    <img src="assets/fiabilite.jpeg" alt="Performance et fiabilité">
+                </div>
+                <div class="quality-text">
+                    <h3>Performance & fiabilité</h3>
+                    <p>Applications optimisées, mises à jour régulières et infrastructure robuste pour une expérience fluide et sans interruption.</p>
+                </div>
+            </div>
+
+            <div class="quality-item">
+                <div class="quality-img">
+                    <img src="assets/support_technique.jpeg" alt="Support local">
+                </div>
+                <div class="quality-text">
+                    <h3>Support local & réactif</h3>
+                    <p>Équipe de support à l'écoute, disponible pour vous aider rapidement et accompagner vos besoins spécifiques.</p>
+                </div>
+            </div>
+
+            <div class="quality-item">
+                <div class="quality-img">
+                    <img src="assets/creatif.jpeg" alt="Design épuré">
+                </div>
+                <div class="quality-text">
+                    <h3>Design épuré & intuitif</h3>
+                    <p>Interface pensée pour l'utilisateur afin de faciliter la découverte et l'utilisation des applications.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Avis clients -->
+    <section class="reviews">
+        <div class="reviews-inner">
+            <h2 class="reviews-title">Ce que disent nos clients</h2>
+
+            <div class="reviews-grid">
+                <article class="review-card">
+                    <div class="review-avatar"><img src="./assets/client1.png" alt="Client 1"></div>
+                    <div class="review-body">
+                        <div class="review-meta">
+                            <strong>Boss Christ</strong>
+                            <div class="stars">★★★★★</div>
+                        </div>
+                        <p>Plateforme très intuitive et catalogue riche. Support réactif — je recommande !</p>
+                    </div>
+                </article>
+
+                <article class="review-card">
+                    <div class="review-avatar"><img src="./assets/client2.png" alt="Client 2"></div>
+                    <div class="review-body">
+                        <div class="review-meta">
+                            <strong>Fatim</strong>
+                            <div class="stars">★★★★☆</div>
+                        </div>
+                        <p>Applications de qualité et mises à jour fréquentes. Très satisfaite.</p>
+                    </div>
+                </article>
+
+                <article class="review-card">
+                    <div class="review-avatar"><img src="./assets/client3.png" alt="Client 3"></div>
+                    <div class="review-body">
+                        <div class="review-meta">
+                            <strong>Tisha</strong>
+                            <div class="stars">★★★★★</div>
+                        </div>
+                        <p>Expérience fluide et sécurisée. Paiement mobile parfaitement intégré.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        © 2025 RUNE- DOUTCHO — Vente d'applications
+    </footer>
+
+    <script defer src="data/products.js"></script>
+    <script defer src="app.js"></script>
+</body>
+</html>

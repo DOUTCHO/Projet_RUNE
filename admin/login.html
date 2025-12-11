@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion Admin — RUNE</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: linear-gradient(135deg, #006A6A 0%, #004F4F 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .login-container {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .login-header h1 {
+            color: #006A6A;
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+        }
+
+        .login-header p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 0.9rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #006A6A;
+            box-shadow: 0 0 0 3px rgba(0, 106, 106, 0.1);
+        }
+
+        .form-group input::placeholder {
+            color: #999;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #006A6A 0%, #004F4F 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 106, 106, 0.3);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .credentials-section {
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid #eee;
+            text-align: center;
+        }
+
+        .credentials-section p {
+            color: #666;
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+        }
+
+        .credentials-box {
+            background: #f5f5f5;
+            padding: 12px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .credentials-box strong {
+            color: #006A6A;
+            display: block;
+            margin-top: 6px;
+        }
+
+        .error {
+            color: #F44336;
+            font-size: 0.85rem;
+            margin-top: 8px;
+            text-align: center;
+            display: none;
+        }
+
+        .error.show {
+            display: block;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 16px;
+        }
+
+        .back-link a {
+            color: #006A6A;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: text-decoration 0.2s;
+        }
+
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 30px 20px;
+            }
+
+            .login-header h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-container">
+    <div class="login-header">
+        <h1>RUNE Admin</h1>
+        <p>Connectez-vous à votre espace administrateur</p>
+    </div>
+
+    <form id="login-form">
+        <div class="form-group">
+            <label for="username">Nom d'utilisateur</label>
+            <input 
+                type="text" 
+                id="username" 
+                name="username"
+                placeholder="Entrez votre identifiant"
+                required 
+                autofocus
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="password">Mot de passe</label>
+            <input 
+                type="password" 
+                id="password" 
+                name="password"
+                placeholder="Entrez votre mot de passe"
+                required
+            >
+        </div>
+
+        <button type="submit" class="login-btn">Connexion</button>
+        
+        <div id="errorMessage" class="error"></div>
+    </form>
+
+    <div class="credentials-section">
+        <p><strong>Identifiants de test :</strong></p>
+        <div class="credentials-box">
+            Utilisateur: <strong>admin</strong>
+            <br>
+            Mot de passe: <strong>admin123</strong>
+        </div>
+    </div>
+
+    <div class="back-link">
+        <a href="../index.html">← Retour au site</a>
+    </div>
+</div>
+
+<script>
+    document.getElementById("login-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        
+        const username = document.getElementById("username").value.trim();
+        const password = document.getElementById("password").value.trim();
+        const errorMessage = document.getElementById("errorMessage");
+
+        // Vérification des identifiants
+        if (username === "admin" && password === "admin123") {
+            // Authentification réussie
+            localStorage.setItem("adminConnecte", "true");
+            localStorage.setItem("adminUsername", username);
+            
+            // Animation de succès
+            document.querySelector(".login-btn").textContent = "Connexion réussie...";
+            document.querySelector(".login-btn").disabled = true;
+            
+            // Redirection
+            setTimeout(() => {
+                location.href = "index.html";
+            }, 800);
+        } else {
+            // Authentification échouée
+            errorMessage.textContent = "❌ Identifiants invalides ! Veuillez réessayer.";
+            errorMessage.classList.add("show");
+            
+            // Effacer le message après 4 secondes
+            setTimeout(() => {
+                errorMessage.classList.remove("show");
+            }, 4000);
+            
+            // Réinitialiser le formulaire
+            document.getElementById("password").value = "";
+            document.getElementById("password").focus();
+        }
+    });
+
+    // Afficher/masquer le mot de passe
+    const passwordInput = document.getElementById("password");
+    const formGroup = passwordInput.parentElement;
+    
+    const toggleBtn = document.createElement("button");
+    toggleBtn.type = "button";
+    toggleBtn.style.cssText = `
+        position: absolute;
+        right: 12px;
+        top: 40px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: 1.2rem;
+        color: #666;
+    `;
+    toggleBtn.textContent = "👁️";
+    toggleBtn.onclick = (e) => {
+        e.preventDefault();
+        if (passwordInput.type === "password") {
+            passwordInput.type = "text";
+            toggleBtn.textContent = "👁️‍🗨️";
+        } else {
+            passwordInput.type = "password";
+            toggleBtn.textContent = "👁️";
+        }
+    };
+    formGroup.style.position = "relative";
+    formGroup.appendChild(toggleBtn);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Catégories — RUNE</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="header">
+    <a class="logo" href="index.html">RUNE</a>
+    <nav class="main-nav">
+        <a href="index.html" class="nav-link">Accueil</a>
+        <a href="categories.html" class="nav-link active">Catégories</a>
+        <a href="about.html" class="nav-link">À propos</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+    </nav>
+    <input type="text" id="searchInput" placeholder="Rechercher..." aria-label="Recherche">
+    <a href="cart.html" class="cart-link" aria-label="Panier">🛒 <span id="cartCount">0</span></a>
+</header>
+
+<main>
+    <h1>Catégories</h1>
+    <p class="subtitle">Découvrez toutes nos applications organisées par catégorie</p>
+
+    <div class="filters" style="justify-content: center; margin-bottom: 24px;">
+        <input type="text" id="globalSearch" placeholder="Filtrer toutes les catégories..." style="max-width: 400px; padding: 10px 12px; border: 1px solid #ddd; border-radius: 8px;">
+    </div>
+
+    <div id="categoriesContainer"></div>
+</main>
+
+<footer class="footer">
+    © 2025 RUNE- DOUTCHO — Vente d'applications
+</footer>
+
+<script defer src="data/products.js"></script>
+<script defer src="app.js"></script>
+<script defer src="js/categories.js"></script>
+</body>
+</html>
